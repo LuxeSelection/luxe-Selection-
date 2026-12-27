@@ -1,4 +1,23 @@
 {
-  "stand": "Noch nicht aktualisiert",
-  "produkte": []
+  "stand": "Aktuelle eBay-Auswahl",
+  "produkte": [
+    {"kategorie":"Technik","emoji":"📱","name":"Apple iPhone 13 128GB gebraucht","beschreibung":"Gebraucht deutlich günstiger als neu, trotzdem noch stark im Alltag.","specs":"128GB, geprüft, Zustand siehe Angebot","sterne":4.6,"preis":"Preis auf eBay prüfen","bild":"","link":""},
+    {"kategorie":"Technik","emoji":"💻","name":"Lenovo ThinkPad T480 Laptop","beschreibung":"Beliebter Büro-Laptop, gebraucht oft ein echter Schnapper.","specs":"Intel i5, SSD, Windows, Zustand prüfen","sterne":4.7,"preis":"Preis auf eBay prüfen","bild":"","link":""},
+    {"kategorie":"Technik","emoji":"🎧","name":"Bose QuietComfort 35 II","beschreibung":"Älteres Modell, aber Klang und Noise Cancelling immer noch top.","specs":"Bluetooth, Noise Cancelling, gebraucht günstig","sterne":4.8,"preis":"Preis auf eBay prüfen","bild":"","link":""},
+    {"kategorie":"Gaming","emoji":"🎮","name":"Nintendo Switch OLED gebraucht","beschreibung":"Gebraucht kaufen und gegenüber neu richtig sparen.","specs":"OLED Display, Joy-Con, Zustand prüfen","sterne":4.8,"preis":"Preis auf eBay prüfen","bild":"","link":""},
+    {"kategorie":"Gaming","emoji":"🕹️","name":"PlayStation 4 Pro 1TB","beschreibung":"Für viele Spiele immer noch mehr als genug Leistung.","specs":"1TB Speicher, Controller je nach Angebot","sterne":4.6,"preis":"Preis auf eBay prüfen","bild":"","link":""},
+    {"kategorie":"Gaming","emoji":"💿","name":"PS5 Spiele gebraucht Auswahl","beschreibung":"Spiele gebraucht kaufen, durchspielen, wieder verkaufen.","specs":"Viele Titel, Zustand siehe Angebot","sterne":4.7,"preis":"Preis auf eBay prüfen","bild":"","link":""},
+    {"kategorie":"Zuhause","emoji":"🪑","name":"IKEA Markus Bürostuhl gebraucht","beschreibung":"Bequemer Stuhl, gebraucht oft für die Hälfte zu haben.","specs":"Verstellbar, Netzrücken, Abholung prüfen","sterne":4.5,"preis":"Preis auf eBay prüfen","bild":"","link":""},
+    {"kategorie":"Zuhause","emoji":"☕","name":"Siemens EQ.6 Kaffeevollautomat","beschreibung":"Markengerät gebraucht statt billig neu kaufen.","specs":"Mahlwerk, Milchschaum, Zustand prüfen","sterne":4.5,"preis":"Preis auf eBay prüfen","bild":"","link":""},
+    {"kategorie":"Zuhause","emoji":"🧹","name":"Dyson V11 Akkusauger","beschreibung":"Starker Akkusauger, gebraucht deutlich günstiger.","specs":"Akku, mehrere Aufsätze je nach Angebot","sterne":4.6,"preis":"Preis auf eBay prüfen","bild":"","link":""},
+    {"kategorie":"Auto","emoji":"🚗","name":"Dashcam Auto Full HD","beschreibung":"Beweis im Notfall, einfach an der Scheibe befestigt.","specs":"Full HD, Nachtsicht, Loop-Aufnahme","sterne":4.4,"preis":"Preis auf eBay prüfen","bild":"","link":""},
+    {"kategorie":"Auto","emoji":"🔧","name":"Auto Werkzeugkoffer Set","beschreibung":"Alles Wichtige für kleine Reparaturen in einem Koffer.","specs":"Viele Teile, Koffer, Ratschenkasten","sterne":4.6,"preis":"Preis auf eBay prüfen","bild":"","link":""},
+    {"kategorie":"Auto","emoji":"📻","name":"Autoradio Bluetooth DAB+","beschreibung":"Altes Auto, neuer Klang und Handy-Verbindung.","specs":"Bluetooth, DAB+, USB","sterne":4.4,"preis":"Preis auf eBay prüfen","bild":"","link":""},
+    {"kategorie":"Mode","emoji":"👟","name":"Nike Air Force 1 Sneaker","beschreibung":"Klassiker, bei eBay oft günstiger als im Laden.","specs":"Viele Größen, Original prüfen","sterne":4.7,"preis":"Preis auf eBay prüfen","bild":"","link":""},
+    {"kategorie":"Mode","emoji":"🧥","name":"The North Face Jacke","beschreibung":"Markenjacke gebraucht oder als Outlet-Angebot sparen.","specs":"Viele Größen, Zustand prüfen","sterne":4.6,"preis":"Preis auf eBay prüfen","bild":"","link":""},
+    {"kategorie":"Mode","emoji":"⌚","name":"Casio G-Shock Uhr","beschreibung":"Fast unkaputtbar und bei eBay oft im Angebot.","specs":"Wasserdicht, stoßfest, Batterie","sterne":4.8,"preis":"Preis auf eBay prüfen","bild":"","link":""},
+    {"kategorie":"Sammler","emoji":"🃏","name":"Pokemon Karten Booster","beschreibung":"Für Sammler und alle, die wieder einsteigen wollen.","specs":"Original verpackt prüfen, Sprache wählen","sterne":4.7,"preis":"Preis auf eBay prüfen","bild":"","link":""},
+    {"kategorie":"Sammler","emoji":"🧱","name":"LEGO Star Wars Set retired","beschreibung":"Sets, die es im Laden nicht mehr gibt, findest du hier.","specs":"Zustand und Vollständigkeit prüfen","sterne":4.9,"preis":"Preis auf eBay prüfen","bild":"","link":""},
+    {"kategorie":"Sammler","emoji":"🎸","name":"E-Gitarre gebraucht Einsteiger","beschreibung":"Gebraucht anfangen statt neu viel Geld ausgeben.","specs":"Viele Marken, Zustand prüfen","sterne":4.5,"preis":"Preis auf eBay prüfen","bild":"","link":""}
+  ]
 }
