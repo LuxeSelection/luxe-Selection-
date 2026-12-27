@@ -1,27 +1,23 @@
 {
-  "stand": "Startauswahl",
+  "stand": "Aktuelle Auswahl",
   "produkte": [
-    {
-      "kategorie": "Technik",
-      "emoji": "🎧",
-      "name": "Sony WH-1000XM5 Kopfhörer",
-      "beschreibung": "Starke Geräuschunterdrückung und langer Akku für unterwegs und zuhause.",
-      "specs": "Noise Cancelling, Bluetooth, bis 30 Stunden Akku",
-      "sterne": 4.7,
-      "preis": "Preis auf Amazon prüfen",
-      "bild": "",
-      "link": ""
-    },
-    {
-      "kategorie": "Küche",
-      "emoji": "🍟",
-      "name": "Philips Airfryer XL",
-      "beschreibung": "Knusprig mit wenig Öl, ohne dass die Küche lange blockiert ist.",
-      "specs": "Großer Korb, Touch-Display, leichte Reinigung",
-      "sterne": 4.6,
-      "preis": "Preis auf Amazon prüfen",
-      "bild": "",
-      "link": ""
-    }
+    {"kategorie":"Technik","emoji":"🎧","name":"Sony WH-1000XM5 Kopfhörer","beschreibung":"Starke Geräuschunterdrückung für Bahn, Büro und Zuhause.","specs":"Noise Cancelling, Bluetooth, 30 Stunden Akku","sterne":4.7,"preis":"Preis auf Amazon prüfen","bild":"","link":""},
+    {"kategorie":"Technik","emoji":"⌚","name":"Amazfit GTS 4 Smartwatch","beschreibung":"Leicht am Handgelenk und trotzdem mit vielen Gesundheitsfunktionen.","specs":"AMOLED Display, GPS, Herzfrequenzmessung","sterne":4.5,"preis":"Preis auf Amazon prüfen","bild":"","link":""},
+    {"kategorie":"Technik","emoji":"🔋","name":"Anker Powerbank 20000mAh","beschreibung":"Für lange Tage, Reisen und wenn die Steckdose weit weg ist.","specs":"20000mAh, USB-C, Schnellladen","sterne":4.8,"preis":"Preis auf Amazon prüfen","bild":"","link":""},
+    {"kategorie":"Küche","emoji":"🍟","name":"Philips Airfryer XL","beschreibung":"Knusprig mit wenig Öl und ohne lange Vorheizzeit.","specs":"Großer Korb, Touch-Display, leichte Reinigung","sterne":4.6,"preis":"Preis auf Amazon prüfen","bild":"","link":""},
+    {"kategorie":"Küche","emoji":"☕","name":"DeLonghi Magnifica S","beschreibung":"Echter Kaffee auf Knopfdruck, ohne Kapseln zu kaufen.","specs":"Mahlwerk, Milchschaumdüse, 15 bar Druck","sterne":4.5,"preis":"Preis auf Amazon prüfen","bild":"","link":""},
+    {"kategorie":"Küche","emoji":"🔪","name":"WMF Messerblock Set","beschreibung":"Scharfe Messer machen Kochen einfach entspannter.","specs":"Edelstahl, mehrere Messer, Holzblock","sterne":4.7,"preis":"Preis auf Amazon prüfen","bild":"","link":""},
+    {"kategorie":"Zuhause","emoji":"💡","name":"Philips Hue Starter Set","beschreibung":"Licht per App steuern, von gemütlich bis hell zum Arbeiten.","specs":"App-Steuerung, dimmbar, erweiterbar","sterne":4.6,"preis":"Preis auf Amazon prüfen","bild":"","link":""},
+    {"kategorie":"Zuhause","emoji":"🧹","name":"Roborock S8 Saugroboter","beschreibung":"Saugt und wischt, während du etwas anderes machst.","specs":"Navigation, Wischfunktion, App-Steuerung","sterne":4.5,"preis":"Preis auf Amazon prüfen","bild":"","link":""},
+    {"kategorie":"Zuhause","emoji":"🛏️","name":"Emma Original Matratze","beschreibung":"Für alle, die morgens ohne Rückenschmerzen aufstehen wollen.","specs":"Mehrere Größen, abnehmbarer Bezug","sterne":4.4,"preis":"Preis auf Amazon prüfen","bild":"","link":""},
+    {"kategorie":"Gaming","emoji":"🎮","name":"PlayStation 5 Controller DualSense","beschreibung":"Spürbares Feedback im Spiel statt nur Vibration.","specs":"Haptisches Feedback, adaptive Trigger, USB-C","sterne":4.8,"preis":"Preis auf Amazon prüfen","bild":"","link":""},
+    {"kategorie":"Gaming","emoji":"🎧","name":"Logitech G Pro X Headset","beschreibung":"Klare Stimme im Chat und guter Klang im Spiel.","specs":"Abnehmbares Mikrofon, Surround Sound","sterne":4.6,"preis":"Preis auf Amazon prüfen","bild":"","link":""},
+    {"kategorie":"Gaming","emoji":"⌨️","name":"Logitech G815 Tastatur","beschreibung":"Flach, schnell und leise genug für abends.","specs":"Mechanisch, RGB, Aluminiumgehäuse","sterne":4.7,"preis":"Preis auf Amazon prüfen","bild":"","link":""},
+    {"kategorie":"Sport","emoji":"🏃","name":"Garmin Forerunner 255","beschreibung":"Für Läufer, die Training ernst nehmen, aber keine komplizierte Uhr wollen.","specs":"GPS, Trainingspläne, lange Akkulaufzeit","sterne":4.7,"preis":"Preis auf Amazon prüfen","bild":"","link":""},
+    {"kategorie":"Sport","emoji":"💪","name":"Verstellbare Hanteln Set","beschreibung":"Ein Set statt zehn einzelne Hanteln im Zimmer.","specs":"Verstellbares Gewicht, platzsparend","sterne":4.5,"preis":"Preis auf Amazon prüfen","bild":"","link":""},
+    {"kategorie":"Sport","emoji":"🧘","name":"Yogamatte extra dick","beschreibung":"Weich für Knie und Rücken, rutscht nicht weg.","specs":"Extra dick, rutschfest, Tragegurt","sterne":4.6,"preis":"Preis auf Amazon prüfen","bild":"","link":""},
+    {"kategorie":"Kinder","emoji":"🧱","name":"LEGO Creator 3-in-1 Set","beschreibung":"Ein Set, drei Modelle, stundenlang Beschäftigung.","specs":"3 Bauideen, für Kinder ab 7 Jahren","sterne":4.9,"preis":"Preis auf Amazon prüfen","bild":"","link":""},
+    {"kategorie":"Kinder","emoji":"🚗","name":"Ferngesteuertes Auto 4x4","beschreibung":"Fährt auch draußen über Gras und kleine Steine.","specs":"Allrad, Akku inklusive, Fernbedienung","sterne":4.5,"preis":"Preis auf Amazon prüfen","bild":"","link":""},
+    {"kategorie":"Kinder","emoji":"🎨","name":"Kinder Malset Koffer","beschreibung":"Alles zum Malen in einem Koffer, nichts fliegt rum.","specs":"Viele Farben, Stifte und Pinsel, Koffer","sterne":4.7,"preis":"Preis auf Amazon prüfen","bild":"","link":""}
   ]
 }
