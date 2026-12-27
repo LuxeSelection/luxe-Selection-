@@ -73,11 +73,11 @@ footer{background:#08080d;border-top:2px solid var(--gold);margin-top:40px}.foot
 <div class="modal" id="modal"><div class="modalbox"><button class="close" onclick="closeModal()">Schließen</button><div id="modalText"></div></div></div>
 
 <script>
-/* ===== HIER NUR DEINE IDs EINTRAGEN ===== */
+/* ===== HIER NUR DEINE IDs UND DATEN EINTRAGEN ===== */
 const AMAZON_PARTNER_TAG = "DEIN-PARTNERNET-TAG-21";
 const EBAY_CAMPAIGN_ID = "DEINE-EBAY-CAMPAIGN-ID";
-const IMPRESSUM = {name:"Anton Kühnemund",strasse:"Am Rosentalweg 25",plzOrt:"06526 Sangerhausen",email:"anton210@web.de",telefon:"+49 176 55794853"};
-/* ======================================= */
+const IMPRESSUM = {name:"Anton Kühnemund",strasse:"Am Rosentalweg 25",plzOrt:"06526 Sangerhausen",email:"anton2104@web.de",telefon:"+49 176 55794853"};
+/* ================================================= */
 
 let PLATFORM="amazon", AKTIVE_KAT="Alle", DATEN={amazon:[],ebay:[]};
 
@@ -109,6 +109,7 @@ function setPlatform(p){
   PLATFORM=p; AKTIVE_KAT="Alle";
   document.getElementById("btnAmazon").className=p==="amazon"?"active-amazon":"";
   document.getElementById("btnEbay").className=p==="ebay"?"active-ebay":"";
+  document.getElementById("stand").textContent = p==="ebay" ? "eBay-Auswahl • Preise auf eBay prüfen" : "Amazon-Auswahl • Preise auf Amazon prüfen";
   render();
 }
 
@@ -134,13 +135,13 @@ function render(){
       <div class="procontra"><span class="pro">✓ Dafür:</span> ${t.pro}<br><span class="contra">✕ Dagegen:</span> ${t.contra}<div class="fazit">${t.fazit}</div></div>
       <div class="price">${p.preis||"Preis prüfen"}</div>
       <a class="btn ${PLATFORM==="ebay"?"ebay":""}" href="${link(p)}" target="_blank" rel="nofollow sponsored noopener">${PLATFORM==="ebay"?"🛒 Zum Produkt auf eBay":"🛒 Zum Produkt auf Amazon"}</a>
-    </article>`}).join("")}</div></section>`).join("")||`<section class="section"><h2>Keine Produkte gefunden</h2></section>`;
+    </article>`}).join("")}</div></section>`).join("")
+  ||`<section class="section"><h2>${PLATFORM==="ebay"?"eBay-Deals kommen bald":"Keine Produkte gefunden"}</h2><p class="sub">${PLATFORM==="ebay"?"Sobald die eBay-Automatik läuft, stehen hier automatisch echte eBay-Angebote mit Bild und Preis.":"Bitte Suche ändern."}</p></section>`;
 }
 
 async function laden(){
-  try{const r=await fetch("produkte.json?t="+Date.now());const d=await r.json();DATEN.amazon=d.produkte||[];document.getElementById("stand").textContent="Stand: "+(d.stand||"aktuell")+" • Auto-Update täglich";}catch(e){}
-  try{const r=await fetch("ebay.json?t="+Date.now());const d=await r.json();DATEN.ebay=d.produkte||[];}catch(e){DATEN.ebay=DATEN.amazon;}
-  if(!DATEN.ebay.length) DATEN.ebay=DATEN.amazon;
+  try{const r=await fetch("produkte.json?t="+Date.now());const d=await r.json();DATEN.amazon=d.produkte||[];}catch(e){DATEN.amazon=[];}
+  try{const r=await fetch("ebay.json?t="+Date.now());const d=await r.json();DATEN.ebay=d.produkte||[];}catch(e){DATEN.ebay=[];}
   setPlatform("amazon");
 }
 function openModal(w){
