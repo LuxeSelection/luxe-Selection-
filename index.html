@@ -73,27 +73,11 @@ footer{background:#08080d;border-top:2px solid var(--gold);margin-top:40px}.foot
 <div class="modal" id="modal"><div class="modalbox"><button class="close" onclick="closeModal()">Schließen</button><div id="modalText"></div></div></div>
 
 <script>
-/* ===== HIER NUR DEINE IDs UND DATEN EINTRAGEN ===== */
 const AMAZON_PARTNER_TAG = "DEIN-PARTNERNET-TAG-21";
 const EBAY_CAMPAIGN_ID = "DEINE-EBAY-CAMPAIGN-ID";
-const IMPRESSUM = {name:"Anton Kühnemund",strasse:"Am Rosentalweg 25",plzOrt:"06526 Sangerhausen",email:"anton2104@web.de",telefon:"+49 176 55794853"};
-/* ================================================= */
+const IMPRESSUM = {name:"Anton Kühnemund",strasse:"Am Rosentalweg 25",plzOrt:"06526 Sangerhausen",email:"anton210@web.de",telefon:"+49 176 55794853"};
 
 let PLATFORM="amazon", AKTIVE_KAT="Alle", DATEN={amazon:[],ebay:[]};
-
-function hash(t){let h=0;for(let i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))>>>0;return h}
-function pick(a,h){return a[h%a.length]}
-
-function texte(p){
-  const h=hash(p.name), s=Number(p.sterne||4.5).toFixed(1).replace(".",",");
-  const intro=[p.beschreibung,`Wer bei ${p.name} nicht lange vergleichen will, bekommt hier eine bewährte Auswahl.`,`${p.name} ist für alle interessant, die Funktion und Preis zusammen sehen wollen.`,`Im Alltag zählt, dass es einfach läuft. Genau darauf ist ${p.name} ausgelegt.`].filter(Boolean);
-  const mid=[`Mit ${s} Sternen fällt die Bewertung stark aus.`,`Die Käuferbewertung von ${s} spricht für zufriedene Nutzer.`,`Besonders die Ausstattung macht hier den Unterschied: ${p.specs}.`,`Entscheidend ist im Alltag: ${p.specs}.`];
-  const end=[`Prüfe vor dem Kauf kurz Größe, Variante und aktuellen Preis.`,`Wenn die Ausstattung zu dir passt, ist das eine sichere Wahl.`,`Für den Preis ist das Gesamtpaket schwer zu schlagen.`,`Wer genau diese Funktionen braucht, muss nicht teurer kaufen.`];
-  const pro=[`Starke Bewertung, sinnvolle Ausstattung, gutes Preisgefühl`,`Bewährt im Alltag, verständlich, fairer Preis`,`Viele zufriedene Käufer, praktische Funktionen`,`Gute Verarbeitung für diese Preisklasse, leicht zu bedienen`];
-  const contra=[`Variante und Lieferumfang vor Bestellung prüfen`,`Nicht jede Premiumfunktion teurer Modelle ist enthalten`,`Der Preis kann je nach Angebot schwanken`,`Für Profis gibt es spezialisiertere Alternativen`];
-  const fazit=[`Unser Fazit: Für die meisten Käufer die vernünftige Wahl.`,`Unser Fazit: Kleine Abstriche, aber insgesamt ein starkes Paket.`,`Unser Fazit: Kaufen, wenn Ausstattung und Preis passen.`,`Unser Fazit: Eine Empfehlung ohne großes Risiko.`];
-  return {text:pick(intro,h)+" "+pick(mid,h>>3)+" "+pick(end,h>>6),pro:pick(pro,h>>2),contra:pick(contra,h>>5),fazit:pick(fazit,h>>7)};
-}
 
 function link(p){
   if(p.link) return p.link;
@@ -109,8 +93,29 @@ function setPlatform(p){
   PLATFORM=p; AKTIVE_KAT="Alle";
   document.getElementById("btnAmazon").className=p==="amazon"?"active-amazon":"";
   document.getElementById("btnEbay").className=p==="ebay"?"active-ebay":"";
-  document.getElementById("stand").textContent = p==="ebay" ? "eBay-Auswahl • Preise auf eBay prüfen" : "Amazon-Auswahl • Preise auf Amazon prüfen";
+  document.getElementById("stand").textContent=p==="ebay"?"eBay-Auswahl • Preise auf eBay prüfen":"Amazon-Auswahl • Preise auf Amazon prüfen";
   render();
+}
+
+function karte(p){
+  const proContra = (p.pro || p.contra) ? `
+    <div class="procontra">
+      ${p.pro?`<span class="pro">✓ Dafür:</span> ${p.pro}<br>`:""}
+      ${p.contra?`<span class="contra">✕ Dagegen:</span> ${p.contra}`:""}
+      ${p.fazit?`<div class="fazit">${p.fazit}</div>`:""}
+    </div>` : (p.fazit?`<div class="procontra"><div class="fazit" style="border:0;margin:0;padding:0">${p.fazit}</div></div>`:"");
+
+  return `
+  <article class="card">
+    <div class="bild">${p.bild?`<img src="${p.bild}" alt="${p.name}" loading="lazy" onerror="this.parentNode.innerHTML='<div class=emoji>${p.emoji||'🛍️'}</div>'">`:`<div class="emoji">${p.emoji||"🛍️"}</div>`}</div>
+    <h3>${p.name}</h3>
+    <div class="stars">${"★".repeat(Math.round(p.sterne||5))} ${Number(p.sterne||4.5).toFixed(1).replace(".",",")}</div>
+    ${p.specs?`<div class="specs"><b>Ausstattung:</b> ${p.specs}</div>`:""}
+    <p class="werbung">${p.text||""}</p>
+    ${proContra}
+    <div class="price">${p.preis||"Preis prüfen"}</div>
+    <a class="btn ${PLATFORM==="ebay"?"ebay":""}" href="${link(p)}" target="_blank" rel="nofollow sponsored noopener">${PLATFORM==="ebay"?"🛒 Zum Produkt auf eBay":"🛒 Zum Produkt auf Amazon"}</a>
+  </article>`;
 }
 
 function render(){
@@ -118,30 +123,18 @@ function render(){
   const produkte=DATEN[PLATFORM]||[];
   const kats=["Alle",...new Set(produkte.map(p=>p.kategorie))];
   document.getElementById("kategorien").innerHTML=kats.map(k=>`<button class="${k===AKTIVE_KAT?'active':''}" onclick="AKTIVE_KAT='${k}';render()">${k}</button>`).join("");
-
   const gefiltert=produkte.filter(p=>(AKTIVE_KAT==="Alle"||p.kategorie===AKTIVE_KAT)&&(p.name+" "+p.kategorie).toLowerCase().includes(suche));
   const gruppen={};
   gefiltert.forEach(p=>{(gruppen[p.kategorie]=gruppen[p.kategorie]||[]).push(p)});
-
   document.getElementById("app").innerHTML=Object.entries(gruppen).map(([kat,items])=>`
-  <section class="section"><h2>${kat}</h2><p class="sub">${PLATFORM==="ebay"?"Aktuelle eBay-Angebote":"Aktuelle Amazon-Empfehlungen"}</p>
-  <div class="grid">${items.map(p=>{const t=texte(p);return `
-    <article class="card">
-      <div class="bild">${p.bild?`<img src="${p.bild}" alt="${p.name}" loading="lazy" onerror="this.parentNode.innerHTML='<div class=emoji>${p.emoji||'🛍️'}</div>'">`:`<div class="emoji">${p.emoji||"🛍️"}</div>`}</div>
-      <h3>${p.name}</h3>
-      <div class="stars">${"★".repeat(Math.round(p.sterne||5))} ${Number(p.sterne||4.5).toFixed(1).replace(".",",")}</div>
-      <div class="specs"><b>Ausstattung:</b> ${p.specs||""}</div>
-      <p class="werbung">${t.text}</p>
-      <div class="procontra"><span class="pro">✓ Dafür:</span> ${t.pro}<br><span class="contra">✕ Dagegen:</span> ${t.contra}<div class="fazit">${t.fazit}</div></div>
-      <div class="price">${p.preis||"Preis prüfen"}</div>
-      <a class="btn ${PLATFORM==="ebay"?"ebay":""}" href="${link(p)}" target="_blank" rel="nofollow sponsored noopener">${PLATFORM==="ebay"?"🛒 Zum Produkt auf eBay":"🛒 Zum Produkt auf Amazon"}</a>
-    </article>`}).join("")}</div></section>`).join("")
-  ||`<section class="section"><h2>${PLATFORM==="ebay"?"eBay-Deals kommen bald":"Keine Produkte gefunden"}</h2><p class="sub">${PLATFORM==="ebay"?"Sobald die eBay-Automatik läuft, stehen hier automatisch echte eBay-Angebote mit Bild und Preis.":"Bitte Suche ändern."}</p></section>`;
+    <section class="section"><h2>${kat}</h2><p class="sub">${items.length} Empfehlungen • ${PLATFORM==="ebay"?"eBay":"Amazon"}</p>
+    <div class="grid">${items.map(karte).join("")}</div></section>`).join("")
+    ||`<section class="section"><h2>Keine Produkte gefunden</h2><p class="sub">Bitte Suche ändern.</p></section>`;
 }
 
 async function laden(){
-  try{const r=await fetch("produkte.json?t="+Date.now());const d=await r.json();DATEN.amazon=d.produkte||[];}catch(e){DATEN.amazon=[];}
-  try{const r=await fetch("ebay.json?t="+Date.now());const d=await r.json();DATEN.ebay=d.produkte||[];}catch(e){DATEN.ebay=[];}
+  try{const r=await fetch("produkte.json?t="+Date.now());DATEN.amazon=(await r.json()).produkte||[];}catch(e){DATEN.amazon=[];}
+  try{const r=await fetch("ebay.json?t="+Date.now());DATEN.ebay=(await r.json()).produkte||[];}catch(e){DATEN.ebay=[];}
   setPlatform("amazon");
 }
 function openModal(w){
