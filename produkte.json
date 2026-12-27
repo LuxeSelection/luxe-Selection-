@@ -1,1 +1,27 @@
-{"stand":"Startauswahl","produkte":[]}
+{
+  "stand": "Startauswahl",
+  "produkte": [
+    {
+      "kategorie": "Technik",
+      "emoji": "🎧",
+      "name": "Sony WH-1000XM5 Kopfhörer",
+      "beschreibung": "Starke Geräuschunterdrückung und langer Akku für unterwegs und zuhause.",
+      "specs": "Noise Cancelling, Bluetooth, bis 30 Stunden Akku",
+      "sterne": 4.7,
+      "preis": "Preis auf Amazon prüfen",
+      "bild": "",
+      "link": ""
+    },
+    {
+      "kategorie": "Küche",
+      "emoji": "🍟",
+      "name": "Philips Airfryer XL",
+      "beschreibung": "Knusprig mit wenig Öl, ohne dass die Küche lange blockiert ist.",
+      "specs": "Großer Korb, Touch-Display, leichte Reinigung",
+      "sterne": 4.6,
+      "preis": "Preis auf Amazon prüfen",
+      "bild": "",
+      "link": ""
+    }
+  ]
+}
