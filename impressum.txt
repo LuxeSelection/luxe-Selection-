@@ -1,0 +1,12 @@
+IMPRESSUM AUSFÜLLEN
+Name: Anton Kühnemund 
+Straße: Am Rosentalweg 25
+PLZ / Ort: 06256 Sangerhausen 
+E-Mail: anton2104@web.de
+Telefon: 017655794853
+Amazon PartnerNet Tag: DEIN-PARTNERNET-TAG-21
+
+Diese Daten in index.html bei AMAZON_PARTNER_TAG und IMPRESSUM eintragen.
+Echte Bilder: Amazon SiteStripe Bild-Link kopieren und in index.html
+beim Produkt ins letzte Feld "" einfügen.
+Auto-Update Datei: .github/workflows/github_workflows_update.yml

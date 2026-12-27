@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LUXE SELECTION | Die besten Produkte auf Amazon</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;800&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0b10;--gold:#c9a45c;--gold2:#f1d9a0;--text:#f5f1e8;--muted:#c9c2b4}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(1000px 500px at 50% -100px,#2a2113,transparent),var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif;font-size:15px;line-height:1.55}
+a{color:var(--gold2)}header{position:sticky;top:0;z-index:10;background:rgba(11,11,16,.96);backdrop-filter:blur(14px);border-bottom:2px solid var(--gold)}
+.nav{max-width:1240px;margin:auto;padding:13px 20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.logo{font-family:"Playfair Display",serif;font-size:25px;letter-spacing:3px}.logo span{color:var(--gold)}
+.nav a{color:var(--text);text-decoration:none;margin-left:18px;font-weight:700}
+.hero{max-width:1000px;margin:auto;padding:45px 20px 15px;text-align:center}
+.hero h1{font-family:"Playfair Display",serif;font-size:clamp(34px,5vw,58px);margin:8px 0;line-height:1.05}.hero h1 i{color:var(--gold)}
+.hero p{color:var(--muted);font-size:17px;max-width:760px;margin:auto}
+.badge{display:inline-block;border:1px solid var(--gold);color:var(--gold2);padding:7px 14px;border-radius:999px;letter-spacing:2px;font-size:11px}
+.search{max-width:620px;margin:20px auto}.search input{width:100%;padding:14px 20px;border-radius:999px;border:1px solid #444;background:#12121a;color:white;font-size:15px}
+.update{text-align:center;color:var(--gold2);font-size:13px;margin-top:6px}
+.cats{max-width:1240px;margin:auto;padding:12px 20px 4px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.cats button{background:#171720;color:white;border:1px solid #3a3a48;padding:10px 15px;border-radius:999px;cursor:pointer;font-weight:800;font-size:14px}
+.cats button.active,.cats button:hover{background:var(--gold);color:#111;border-color:var(--gold)}
+.section{max-width:1240px;margin:28px auto;padding:26px 22px 30px;background:rgba(255,255,255,.025);border:1px solid #2e2e3c;border-top:3px solid var(--gold);border-radius:24px}
+.section h2{font-family:"Playfair Display",serif;font-size:32px;margin:0}.sub{color:var(--muted);margin:6px 0 18px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px}
+.card{background:linear-gradient(180deg,#1b1b27,#101017);border:2px solid #3a3a4c;outline:1px solid rgba(201,164,92,.25);border-radius:18px;padding:14px;position:relative;overflow:hidden;box-shadow:0 10px 28px rgba(0,0,0,.55)}
+.card:hover{transform:translateY(-3px);border-color:var(--gold);transition:.22s}
+.bild{height:145px;background:white;border:2px solid #e8e0cc;border-radius:13px;display:flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:10px}
+.bild img{max-width:100%;max-height:100%;object-fit:contain}.emoji{font-size:52px}
+.tag{position:absolute;top:12px;right:-42px;transform:rotate(35deg);padding:6px 44px;font-size:10px;font-weight:900;z-index:2}
+.best{background:#ffc93c;color:#111}.value{background:#00c853;color:white}
+.card h3{font-size:17px;line-height:1.3;margin:8px 0 4px;min-height:44px}.stars{color:#ffc93c;font-size:14px}
+.specs{background:#17130c;border:1px solid #6b5526;border-left:4px solid var(--gold);border-radius:10px;padding:9px 11px;margin:10px 0;font-size:13.5px;line-height:1.5}
+.specs b{color:var(--gold2)}.werbung{color:#e9e2d2;font-size:14px;line-height:1.6;margin:10px 0}
+.procontra{background:#0d0d14;border:1px solid #343446;border-top:3px solid #343446;border-radius:11px;padding:11px 12px;font-size:13.5px;line-height:1.55;margin-top:10px}
+.pro{color:#7dff9a;font-weight:700}.contra{color:#ffb3b3;font-weight:700}
+.fazit{margin-top:8px;padding-top:8px;border-top:1px dashed #444;color:var(--gold2);font-weight:700}
+.price{font-size:20px;font-weight:900;color:var(--gold2);margin:12px 0 2px}
+.btn{display:block;text-align:center;background:linear-gradient(135deg,var(--gold),#e8c87a);color:#111;text-decoration:none;font-weight:900;padding:12px;border-radius:11px;margin-top:10px;font-size:15px}
+footer{background:#08080d;border-top:2px solid var(--gold);margin-top:40px}.foot{max-width:1240px;margin:auto;padding:28px 20px;color:var(--muted);line-height:1.7;font-size:14px}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:20;padding:20px}
+.modalbox{background:#15151f;max-width:780px;margin:4vh auto;padding:26px;border-radius:20px;border:1px solid var(--gold);max-height:88vh;overflow:auto}
+.close{float:right;background:var(--gold);border:0;padding:9px 15px;border-radius:10px;font-weight:900;cursor:pointer}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.section{margin:18px 10px;padding:20px 14px}.bild{height:160px}}
+</style></head><body>
+<header><div class="nav"><div class="logo">LUXE <span>SELECTION</span></div>
+<nav><a href="#kategorien">Kategorien</a><a href="#" onclick="openModal('impressum');return false">Impressum</a><a href="#" onclick="openModal('datenschutz');return false">Datenschutz</a></nav></div></header>
+<section class="hero"><div class="badge">HANDVERLESEN • BESTBEWERTET • MEISTVERKAUFT</div>
+<h1>Die besten Produkte.<br><i>Ohne lange zu suchen.</i></h1>
+<p>Für junge Leute, Eltern und die reifere Generation: ehrliche Infos, klare Vor- und Nachteile und am Ende eine eindeutige Empfehlung.</p>
+<div class="update" id="stand">Stand wird geladen… • Auto-Update täglich 08:00 Uhr</div>
+<div class="search"><input id="suche" placeholder="🔍 Suchen: Kopfhörer, Airfryer, LEGO, Jacke..." oninput="render()"></div></section>
+<div class="cats" id="kategorien"></div><main id="app"></main>
+<footer><div class="foot"><b style="color:white">Affiliate-Hinweis:</b> Diese Seite enthält Affiliate-Links zu Amazon. Kaufst du über einen Button, erhalten wir eine Provision. Für dich wird es nicht teurer. Preise auf Amazon können sich ändern.<br><br>© 2026 LUXE SELECTION · <a href="#" onclick="openModal('impressum');return false">Impressum</a> · <a href="#" onclick="openModal('datenschutz');return false">Datenschutz</a></div></footer>
+<div class="modal" id="modal"><div class="modalbox"><button class="close" onclick="closeModal()">Schließen</button><div id="modalText"></div></div></div>
+<script>
+const AMAZON_PARTNER_TAG="DEIN-PARTNERNET-TAG-21";
+const IMPRESSUM={name:"Anton Kühnemund",strasse:"Am Rosentalweg 25",plzOrt:"06526 Sangerhausen",email:"anton2104@web.de",telefon:"+49 176 55794853"};
+const KATEGORIEN=[
+{id:"technik",icon:"🎧",name:"Technik & Audio",sub:"Verständlich erklärt, auch ohne Technik-Wissen"},
+{id:"gaming",icon:"🎮",name:"Gaming",sub:"Spielen mit Freude, für Jung und Alt"},
+{id:"kueche",icon:"🍳",name:"Haushalt & Küche",sub:"Helfer, die den Alltag leichter machen"},
+{id:"beauty",icon:"✨",name:"Beauty & Pflege",sub:"Gepflegt fühlen in jedem Alter"},
+{id:"mode",icon:"🧥",name:"Mode & Kleidung",sub:"Bequem, hochwertig und alltagstauglich"},
+{id:"sport",icon:"🏃",name:"Sport & Outdoor",sub:"Bewegung und Gesundheit"},
+{id:"kinder",icon:"🧸",name:"Kinder & Spielzeug",sub:"Schenken, spielen, lernen"},
+{id:"gesundheit",icon:"💚",name:"Gesundheit & Alltag",sub:"Schlaf, Rücken, Wohlbefinden"},
+{id:"buero",icon:"💼",name:"Büro & Schule",sub:"Ordnung und bequem arbeiten"}];
+let PRODUKTE=[
+["technik","🎧","Sony WH-1000XM5 Kopfhörer","Ruhe genießen, Musik klar hören und Telefonate ohne störende Geräusche führen.","Noise Cancelling • Bluetooth • bis ca. 30 Std. Akku",4.7,"ca. 279 €","best",""],
+["technik","🎧","Soundcore Life Q30 Kopfhörer","Starke Geräuschunterdrückung und bequemer Sitz für deutlich weniger Geld.","Noise Cancelling • Bluetooth • langer Akku",4.5,"ca. 79 €","value",""],
+["technik","💻","Apple MacBook Air M2","Schnell, leise und leicht für Internet, Fotos, Büro und Schule.","Apple M2 • 8 GB RAM • 256 GB SSD • Retina",4.8,"ca. 999 €","",""],
+["technik","💻","Lenovo IdeaPad Laptop","Solider Laptop für Alltag, E-Mails, Videos und Office.","Intel • 16 GB RAM • 512 GB SSD • Full HD",4.5,"ca. 549 €","",""],
+["technik","🔊","JBL Flip 6 Lautsprecher","Kräftiger Klang für Küche, Garten und Urlaub, wasserdicht.","Bluetooth • IP67 • ca. 12 Std. Akku",4.7,"ca. 99 €","",""],
+["technik","📺","Amazon Fire TV Stick 4K","Filme und Mediatheken auf dem eigenen Fernseher.","4K • Dolby Vision • Alexa • WLAN",4.6,"ca. 44 €","",""],
+["technik","⌚","Apple Watch SE","Schritte, Puls und Nachrichten am Handgelenk.","GPS • Puls • Schlaf • wasserdicht",4.7,"ca. 249 €","",""],
+["technik","🔋","Anker PowerBank 20000mAh","Handy unterwegs mehrmals laden, Sicherheit auf Reisen.","20000 mAh • USB-C • Schnellladen",4.6,"ca. 35 €","",""],
+["technik","🎵","Apple AirPods Pro 2","Klein, bequem und mit Geräuschunterdrückung.","Noise Cancelling • Bluetooth • Ladecase",4.6,"ca. 229 €","",""],
+["technik","🖱️","Logitech MX Master 3S Maus","Liegt gut in der Hand, schont das Handgelenk.","Kabellos • leise Klicks • USB-C",4.7,"ca. 99 €","",""],
+["technik","💡","Philips Hue Starter Set","Licht per App steuern, gemütlich und sparsam.","LED • App • dimmbar",4.6,"ca. 89 €","",""],
+["technik","🔌","Anker USB-C Ladegerät 65W","Laptop und Handy schnell mit einem Gerät laden.","65 Watt • USB-C • kompakt",4.7,"ca. 35 €","",""],
+["gaming","🎮","PlayStation 5 DualSense Controller","Original Controller mit feinem Feedback.","Kabellos • Vibration • Touchpad",4.8,"ca. 69 €","best",""],
+["gaming","🎮","Xbox Wireless Controller","Bewährter Allrounder für Xbox und PC.","Bluetooth • griffig",4.7,"ca. 54 €","value",""],
+["gaming","🎧","HyperX Cloud III Headset","Klarer Sound und verständliches Mikrofon.","Mikrofon abnehmbar • Polster",4.6,"ca. 89 €","",""],
+["gaming","⌨️","Logitech G213 Tastatur","Beleuchtet und robust, gut lesbar auch abends.","RGB • Handballenauflage",4.6,"ca. 49 €","",""],
+["gaming","🖱️","Logitech G502 Hero Maus","Präzise und schnell, viele Tasten.","25.600 DPI • 11 Tasten",4.7,"ca. 44 €","",""],
+["gaming","🪑","Gaming Stuhl ergonomisch","Bequem sitzen, Rücken stützen.","Verstellbar • Polster • Rollen",4.4,"ca. 149 €","",""],
+["gaming","💾","SanDisk Extreme SSD 1TB","Dateien sehr schnell speichern und mitnehmen.","1 TB • USB-C",4.8,"ca. 89 €","",""],
+["gaming","🎮","Nintendo Switch Pro Controller","Bequem mit sehr langem Akku.","Kabellos • ca. 40 Std. Akku",4.8,"ca. 64 €","",""],
+["gaming","🖥️","Gaming Monitor 27 Zoll","Scharfes, flüssiges Bild.","27 Zoll • Full HD • 165 Hz",4.5,"ca. 179 €","",""],
+["gaming","🔋","PS5 Controller Ladestation","Zwei Controller ordentlich laden.","2 Plätze • LED",4.6,"ca. 24 €","",""],
+["gaming","🎤","USB Mikrofon Streaming","Klare Stimme für Stream und Calls.","USB • Stativ",4.5,"ca. 39 €","",""],
+["gaming","💡","LED Strip Gaming Zimmer","Farbe und Stimmung für dein Zimmer.","RGB • Fernbedienung",4.4,"ca. 19 €","",""],
+["kueche","🍟","Philips Airfryer XL","Knusprig mit wenig Öl, groß für die Familie.","XL Korb • Heißluft",4.7,"ca. 119 €","best",""],
+["kueche","🍟","Cosori Heißluftfriteuse 5,5L","Viel Platz zu einem besonders fairen Preis.","5,5 Liter • 11 Programme",4.7,"ca. 89 €","value",""],
+["kueche","☕","Nespresso Kapselmaschine","Kaffee in Sekunden, sauber und ohne Aufwand.","Kapseln • kompakt",4.6,"ca. 89 €","",""],
+["kueche","🥤","Ninja Standmixer","Smoothies und Eis schnell mixen.","Starker Motor • großer Behälter",4.7,"ca. 79 €","",""],
+["kueche","🔪","WMF Messerset","Scharfe Messer für jeden Tag.","Edelstahl • mehrere Größen",4.6,"ca. 59 €","",""],
+["kueche","🍳","Tefal Pfannenset","Leicht zu reinigen, nichts brennt schnell an.","Antihaft • stapelbar",4.5,"ca. 69 €","",""],
+["kueche","🧹","Dyson V8 Akkusauger","Kabellos und stark für Wohnung und Auto.","Akku • HEPA • Aufsätze",4.5,"ca. 299 €","",""],
+["kueche","🤖","Roborock Saugroboter","Saugt selbstständig, während du dich ausruhst.","App • Mapping",4.5,"ca. 249 €","",""],
+["kueche","🍞","Toaster Edelstahl","Gleichmäßig geröstet jeden Morgen.","2 Scheiben • Regler",4.5,"ca. 34 €","",""],
+["kueche","💧","SodaStream Wassersprudler","Sprudel selbst machen, Plastik sparen.","CO2 Zylinder • Flasche",4.6,"ca. 69 €","",""],
+["kueche","🧊","Eismaschine Zuhause","Eis nach eigenem Geschmack machen.","Kühlakku • ca. 1 Liter",4.4,"ca. 49 €","",""],
+["kueche","📦","Aufbewahrungsboxen Küche","Ordnung und frische Lebensmittel.","Luftdicht • stapelbar",4.6,"ca. 24 €","",""],
+["beauty","🧴","CeraVe Feuchtigkeitscreme","Sanfte Pflege für trockene Haut.","Ceramide • Hyaluron",4.6,"ca. 14 €","best",""],
+["beauty","🧴","NIVEA Soft Creme","Vertrauter Klassiker, ergiebig und günstig.","Vitamin E • Jojobaöl",4.6,"ca. 5 €","value",""],
+["beauty","💇","Dyson Supersonic Haartrockner","Schnell trocknen, Haare schonen.","Ionen • Magnetaufsätze",4.6,"ca. 399 €","",""],
+["beauty","🪥","Oral-B Elektrische Zahnbürste","Gründlichere Reinigung mit Timer.","Akku • Timer",4.6,"ca. 49 €","",""],
+["beauty","✨","Vitamin C Serum","Für frischeren, strahlenderen Teint.","Vitamin C • Pipette",4.4,"ca. 16 €","",""],
+["beauty","🧖","Tuchmasken Set","Kleine Auszeit zuhause.","Feuchtigkeitsspendend",4.5,"ca. 12 €","",""],
+["beauty","💅","UV Nagellampe Set","Nägel wie im Studio zuhause.","UV/LED • Timer",4.4,"ca. 29 €","",""],
+["beauty","🪒","Philips Rasierer Herren","Sanft und gründlich rasieren.","Akku • Trimmer",4.5,"ca. 69 €","",""],
+["beauty","🧴","Sonnencreme LSF 50","Wichtiger Schutz jeden Tag.","LSF 50",4.6,"ca. 12 €","",""],
+["beauty","💄","Maybelline Mascara","Mehr Volumen und Länge.","Schwarz • Volumenbürste",4.4,"ca. 9 €","",""],
+["beauty","🧼","Duschgel Geschenkset","Schöner Duft zum Verschenken.","Mehrere Düfte • Box",4.6,"ca. 19 €","",""],
+["beauty","🛁","Badebomben Set","Duft und Entspannung in der Wanne.","Geschenkbox",4.5,"ca. 16 €","",""],
+["mode","🧥","Herren Baumwolljacke","Angenehm auf der Haut, atmungsaktiv und zeitlos. Baumwolle ist ein Naturmaterial.","Baumwolle je Modell • Taschen",4.5,"ca. 49 €","best",""],
+["mode","👕","Damen Baumwoll T-Shirt 3er Pack","Weich, bequem und vielseitig kombinierbar.","Baumwolle • 3 Stück",4.5,"ca. 24 €","value",""],
+["mode","🧥","Damen Winterjacke warm","Warm und windabweisend für kalte Tage.","Kapuze • warmes Futter",4.5,"ca. 69 €","",""],
+["mode","👖","Herren Jeans Regular Fit","Bequeme Passform, robuster Stoff.","Denim • Stretch je Modell",4.4,"ca. 39 €","",""],
+["mode","👟","Sneaker Damen Herren","Bequem laufen den ganzen Tag.","Weiche Sohle • leicht",4.5,"ca. 49 €","",""],
+["mode","🧣","Schal Wolle Winter","Warm und weich am Hals.","Wollanteil je Modell",4.6,"ca. 19 €","",""],
+["mode","🧤","Winterhandschuhe Touchscreen","Warme Hände, Handy trotzdem bedienen.","Touchscreen • gefüttert",4.4,"ca. 14 €","",""],
+["mode","👗","Damen Sommerkleid","Leicht und luftig für warme Tage.","Leichter Stoff",4.4,"ca. 29 €","",""],
+["mode","🧢","Cap verstellbar","Sonnenschutz und sportlicher Look.","Verstellbar",4.5,"ca. 14 €","",""],
+["mode","🎒","Handtasche Damen","Elegant mit Platz für Geldbörse und Handy.","Riemen • Fächer",4.5,"ca. 34 €","",""],
+["mode","🧦","Socken Baumwolle 10 Paar","Weich und günstig im Vorteilspack.","Baumwollanteil • 10 Paar",4.6,"ca. 16 €","",""],
+["mode","🌧️","Regenjacke wasserdicht","Trocken bleiben bei Regen.","Wasserdicht • Kapuze",4.4,"ca. 39 €","",""],
+["sport","🏃","Fitbit Charge 6","Schritte, Schlaf und Puls im Blick.","Puls • Schlaf",4.4,"ca. 129 €","best",""],
+["sport","💪","Widerstandsbänder Set","Schonendes Training zuhause.","5 Stärken • Tasche",4.6,"ca. 14 €","value",""],
+["sport","🧘","Yogamatte rutschfest","Sicherer Halt für Yoga und Gymnastik.","Rutschfest • Tragegurt",4.6,"ca. 24 €","",""],
+["sport","🎒","Wanderrucksack 40L","Viel Platz, bequem tragen.","40 Liter • Hüftgurt",4.6,"ca. 39 €","",""],
+["sport","🚲","Fahrradhelm mit Licht","Sicherheit und Sichtbarkeit.","LED • verstellbar",4.5,"ca. 34 €","",""],
+["sport","🏋️","Verstellbare Hanteln","Krafttraining ohne viele Gewichte.","Verstellbar • platzsparend",4.6,"ca. 79 €","",""],
+["sport","💧","Trinkflasche 1L Edelstahl","Lange kalt oder warm, auslaufsicher.","1 Liter • isoliert",4.7,"ca. 19 €","",""],
+["sport","👟","Laufschuhe","Bequem für Sport und Alltag.","Dämpfung • leicht",4.5,"ca. 59 €","",""],
+["sport","⛺","Zelt 2 Personen","Geschützt schlafen in der Natur.","2 Personen • wasserdicht",4.4,"ca. 69 €","",""],
+["sport","🏊","Schwimmbrille","Klar sehen, Augen schützen.","Anti-Beschlag • UV",4.5,"ca. 14 €","",""],
+["sport","⚽","Fußball Größe 5","Robust für Garten und Verein.","Größe 5",4.6,"ca. 19 €","",""],
+["sport","🧤","Trainingshandschuhe","Grip und Schutz für Hände.","Polster • Klett",4.5,"ca. 12 €","",""],
+["kinder","🧱","LEGO Classic Box","Kreativ bauen, ein Geschenk das bleibt.","Viele Steine • Box",4.8,"ca. 29 €","best",""],
+["kinder","🎨","Malset Kinder 100 Teile","Fördert Fantasie und Konzentration.","100 Teile • Koffer",4.6,"ca. 19 €","value",""],
+["kinder","🧸","Kuscheltier groß","Weich zum Kuscheln und Einschlafen.","Plüsch • weich",4.7,"ca. 19 €","",""],
+["kinder","🚗","Ferngesteuertes Auto","Fahren macht Kindern große Freude.","Fernsteuerung",4.5,"ca. 29 €","",""],
+["kinder","📚","Kinder Vorlesebuch","Schöne Geschichten am Abend.","Bilder • kurze Geschichten",4.8,"ca. 14 €","",""],
+["kinder","🧩","Puzzle 1000 Teile","Gemeinsam puzzeln und entspannen.","1000 Teile",4.7,"ca. 16 €","",""],
+["kinder","🎲","Familien Gesellschaftsspiel","Lachen und Spielen für Groß und Klein.","2+ Spieler",4.6,"ca. 24 €","",""],
+["kinder","🖍️","Wachsmalstifte Set","Bunte Farben für kleine Hände.","Viele Farben",4.7,"ca. 12 €","",""],
+["kinder","🏰","Spielzelt Kinderzimmer","Eigene Höhle zum Spielen.","Faltbar • Fenster",4.5,"ca. 39 €","",""],
+["kinder","🎵","Kinder Keyboard","Musik entdecken und lernen.","Tasten • Demosongs",4.4,"ca. 34 €","",""],
+["kinder","🚀","Spielzeug Rakete","Licht und Sound für Entdecker.","Licht • Sound",4.5,"ca. 19 €","",""],
+["kinder","🧠","Lernspiel Buchstaben","Spielerisch für die Vorschule lernen.","Karten • Lernspaß",4.6,"ca. 17 €","",""],
+["gesundheit","😴","Gewichtsdecke 7kg","Ruhigerer Schlaf und Geborgenheit.","7 kg • Bezug",4.5,"ca. 49 €","best",""],
+["gesundheit","🪥","Oral-B Aufsteckbürsten","Original Ersatz für Zahnpflege.","Mehrere Stück • Original",4.7,"ca. 19 €","value",""],
+["gesundheit","💆","Massagegerät Nacken","Entspannung nach langem Tag.","Mehrere Stufen",4.4,"ca. 39 €","",""],
+["gesundheit","🛏️","Memory Foam Kopfkissen","Stützt Nacken und Kopf.","Memory Foam • Bezug",4.5,"ca. 34 €","",""],
+["gesundheit","🌡️","Fieberthermometer digital","Schnell und genau messen.","Digital • Signalton",4.5,"ca. 9 €","",""],
+["gesundheit","🦶","Fußmassagegerät","Entlastung für müde Füße.","Massage",4.4,"ca. 49 €","",""],
+["gesundheit","💊","Tablettenbox 7 Tage","Medikamente übersichtlich sortieren.","7 Fächer",4.6,"ca. 8 €","",""],
+["gesundheit","🧴","Wärmflasche mit Bezug","Warm und gemütlich.","Bezug • dichter Verschluss",4.6,"ca. 12 €","",""],
+["gesundheit","👀","Blaulichtfilter Brille","Augen am Bildschirm schonen.","Blaulichtfilter • leicht",4.3,"ca. 14 €","",""],
+["gesundheit","🩹","Erste Hilfe Set","Wichtig für Zuhause und Auto.","Verbände • Tasche",4.7,"ca. 19 €","",""],
+["gesundheit","🌿","Luftbefeuchter leise","Angenehmere Luft im Zimmer.","Leise • Wassertank",4.4,"ca. 34 €","",""],
+["gesundheit","🦷","Zahnseide Sticks","Zahnpflege zwischendurch.","Viele Stück",4.6,"ca. 7 €","",""],
+["buero","🖊️","Pilot G2 Gelstift Set","Schreibt weich und sauber.","Gel Tinte • mehrere Stück",4.7,"ca. 12 €","best",""],
+["buero","📓","Notizbuch A5","Schönes Papier für Listen und Termine.","A5 • liniert",4.7,"ca. 9 €","value",""],
+["buero","🎒","Laptop Rucksack","Laptop sicher tragen.","Laptopfach • wasserabweisend",4.6,"ca. 39 €","",""],
+["buero","🖨️","HP Drucker WLAN","Drucken, scannen, kopieren zuhause.","WLAN • Scanner",4.3,"ca. 79 €","",""],
+["buero","💡","Schreibtischlampe LED","Gutes Licht zum Lesen und Arbeiten.","LED • dimmbar",4.6,"ca. 24 €","",""],
+["buero","🪑","Bürostuhl ergonomisch","Rückenfreundlich sitzen.","Verstellbar • Rollen",4.4,"ca. 129 €","",""],
+["buero","📂","Aktenordner Set","Ordnung für Papier und Schule.","Mehrere Ordner",4.6,"ca. 19 €","",""],
+["buero","✏️","Bleistifte HB Set","Schreiben und Zeichnen.","HB",4.7,"ca. 7 €","",""],
+["buero","🧲","Whiteboard Magnettafel","Termine sichtbar an einem Ort.","Magnetisch",4.5,"ca. 29 €","",""],
+["buero","🔋","USB Stick 128GB","Dateien sicher speichern.","128 GB",4.6,"ca. 14 €","",""],
+["buero","📏","Schreibtisch Organizer","Alles ordentlich an einem Platz.","Fächer • stabil",4.5,"ca. 19 €","",""],
+["buero","🎧","Büro Headset Mikrofon","Klare Gespräche im Homeoffice.","Mikrofon • USB/Klinke",4.5,"ca. 29 €","",""]
+];
+let aktiveKat="alle";
+const link=n=>"https://www.amazon.de/s?k="+encodeURIComponent(n)+"&tag="+encodeURIComponent(AMAZON_PARTNER_TAG);
+const sterne=b=>"★".repeat(Math.round(b))+"☆".repeat(5-Math.round(b))+" "+b.toFixed(1).replace(".",",");
+function werbung(p){const s=p[5],badge=p[7],bew=s>=4.7?"außergewöhnlich gut":s>=4.5?"sehr gut":"gut";
+ const bt=badge==="best"?"Nicht ohne Grund ist es das meistverkaufte Produkt dieser Kategorie: Viele Käufer haben sich bereits dafür entschieden und waren zufrieden.":badge==="value"?"Als Preis-Leistungs-Sieger ist es die vernünftige Wahl für alle, die Qualität möchten, aber nicht zu viel bezahlen wollen.":"Es gehört zu den beliebtesten Produkten dieser Kategorie und wird von Kunden immer wieder gern gekauft.";
+ return{text:`${p[3]} Mit ${s.toFixed(1).replace(".",",")} von 5 Sternen wird es ${bew} bewertet, und das spricht für sich. ${bt} Gerade wer Wert auf Zuverlässigkeit, einfache Bedienung und ein gutes Gefühl beim Kauf legt, trifft hier eine Entscheidung, die man nicht bereut.`,
+ pro:badge==="value"?"Sehr fairer Preis, gute Bewertung, für den Alltag mehr als ausreichend":"Sehr gute Bewertung, bewährte Qualität, von vielen Käufern empfohlen",
+ contra:badge==="best"?"Nicht das günstigste Angebot, der Preis ist etwas höher":"Nicht jede Zusatzfunktion einer teuren Premiummarke ist dabei",
+ fazit:badge==="best"?"Unser Fazit: Der etwas höhere Preis wird durch Qualität und Zufriedenheit mehr als ausgeglichen. Das Pro überwiegt deutlich.":"Unser Fazit: Kleine Abstriche stehen einem starken Preis und guter Qualität gegenüber. Das Pro überwiegt deutlich."};}
+async function ladeUpdate(){try{const r=await fetch("produkte.json?t="+Date.now());if(!r.ok)throw 0;const d=await r.json();
+ if(d.produkte&&d.produkte.length)PRODUKTE=d.produkte;
+ document.getElementById("stand").textContent="Stand: "+(d.stand||"heute")+" • Auto-Update täglich 08:00 Uhr";
+ }catch(e){document.getElementById("stand").textContent="Stand: handverlesene Auswahl • Auto-Update 08:00 Uhr bereit"}render();}
+function renderCats(){document.getElementById("kategorien").innerHTML=`<button class="${aktiveKat==='alle'?'active':''}" onclick="aktiveKat='alle';render()">✨ Alle</button>`+KATEGORIEN.map(k=>`<button class="${aktiveKat===k.id?'active':''}" onclick="aktiveKat='${k.id}';render()">${k.icon} ${k.name}</button>`).join("")}
+function render(){renderCats();const q=document.getElementById("suche").value.toLowerCase();let html="";
+ KATEGORIEN.filter(k=>aktiveKat==="alle"||aktiveKat===k.id).forEach(k=>{
+  const items=PRODUKTE.filter(p=>p[0]===k.id&&(p[2]+" "+p[3]+" "+p[4]).toLowerCase().includes(q));if(!items.length)return;
+  html+=`<section class="section"><h2>${k.icon} ${k.name}</h2><div class="sub">${k.sub} • ${items.length} Top-Produkte</div><div class="grid">`;
+  items.forEach(p=>{const w=werbung(p);
+   const badge=p[7]==="best"?`<div class="tag best">🏆 MEISTVERKAUFT</div>`:p[7]==="value"?`<div class="tag value">💎 PREIS-LEISTUNG</div>`:"";
+   const bild=p[8]?`<img src="${p[8]}" alt="${p[2]}" loading="lazy">`:`<div class="emoji">${p[1]}</div>`;
+   html+=`<article class="card">${badge}<div class="bild">${bild}</div><h3>${p[2]}</h3><div class="stars">${sterne(p[5])}</div>
+   <div class="specs"><b>Das Besondere:</b> ${p[4]}</div><p class="werbung">${w.text}</p>
+   <div class="procontra"><div><span class="pro">✓ Dafür spricht:</span> ${w.pro}.</div><div><span class="contra">• Ehrlich gesagt:</span> ${w.contra}.</div><div class="fazit">${w.fazit}</div></div>
+   <div class="price">${p[6]} <small style="font-size:12px;color:#aaa">Preis auf Amazon prüfen</small></div>
+   <a class="btn" href="${link(p[2])}" target="_blank" rel="nofollow sponsored noopener">🛒 Zum Produkt auf Amazon</a></article>`});
+  html+=`</div></section>`});
+ document.getElementById("app").innerHTML=html||`<section class="section"><h2>Nichts gefunden</h2></section>`}
+function openModal(a){const t=document.getElementById("modalText");
+ t.innerHTML=a==="impressum"?`<h2>Impressum</h2><p>Angaben gemäß § 5 DDG</p><p><b>${IMPRESSUM.name}</b><br>${IMPRESSUM.strasse}<br>${IMPRESSUM.plzOrt}</p><p>E-Mail: ${IMPRESSUM.email}<br>Telefon: ${IMPRESSUM.telefon}</p><p>Diese Website nimmt am Amazon PartnerNet teil.</p>`
+ :`<h2>Datenschutzerklärung</h2><p><b>Verantwortlich:</b> ${IMPRESSUM.name}, ${IMPRESSUM.strasse}, ${IMPRESSUM.plzOrt}, ${IMPRESSUM.email}</p><p>Diese Website speichert selbst keine personenbezogenen Daten und setzt keine eigenen Tracking-Cookies. Beim Klick auf Amazon wirst du zu Amazon weitergeleitet, dort kann Amazon Cookies für die Provision setzen. Schriftarten kommen von Google Fonts. Du hast Rechte auf Auskunft, Berichtigung und Löschung über die genannte E-Mail.</i></p>`;
+ document.getElementById("modal").style.display="block"}
+function closeModal(){document.getElementById("modal").style.display="none"}
+ladeUpdate();
+</script></body></html>
